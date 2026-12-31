@@ -1,0 +1,18 @@
+[package]
+name = "teepression"
+version = "0.1.0"
+edition = "2024"
+license = "Zlib"
+
+[dependencies]
+crc32fast = "1"
+miniz_oxide = "0.8" # only to read map files when packing
+zstd = { version = "0.13", default-features = false, features = ["experimental"] } # the last step of --fast
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
